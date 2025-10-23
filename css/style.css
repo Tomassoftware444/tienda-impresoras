@@ -1,0 +1,81 @@
+/*
+ * Archivo: css/style.css
+ * Propósito: Personalizar Bootstrap y agregar estilos propios (Req #8)
+ */
+
+/* 1. Definición de nuestra Paleta de Colores (Req #8 y #15) */
+:root {
+    /* Paleta CMYK extraída */
+    --color-cmyk-cian: #00AEEF;
+    --color-cmyk-amarillo: #FFD100;
+    --color-cmyk-magenta: #EC008C;
+    --color-cmyk-negro: #212121; /* Para textos */
+    --color-cmyk-carbon: #333333; /* Para fondos oscuros */
+    
+    /* Paleta Neutra */
+    --color-blanco: #FFFFFF;
+    --color-gris-claro: #f8f9fa; /* (Tomado de Bootstrap 'bg-light') */
+}
+
+/* 2. Sobreescritura de Colores de Bootstrap */
+body {
+    /* Usamos nuestro color de texto principal para mejor legibilidad */
+    color: var(--color-cmyk-negro);
+}
+
+.bg-dark {
+    /* Hacemos que .bg-dark use nuestro color carbón, no el de Bootstrap */
+    background-color: var(--color-cmyk-carbon) !important;
+}
+
+.navbar-dark {
+    background-color: var(--color-cmyk-carbon) !important;
+}
+
+/* Cambiamos el color primario de Bootstrap (azul) por nuestro Cian */
+.btn-primary {
+    --bs-btn-bg: var(--color-cmyk-cian);
+    --bs-btn-border-color: var(--color-cmyk-cian);
+    --bs-btn-hover-bg: #008fbf; /* Un tono de cian más oscuro para el hover */
+    --bs-btn-hover-border-color: #008fbf;
+}
+
+/* Cambiamos el color 'warning' de Bootstrap (naranja) por nuestro Amarillo */
+.btn-warning {
+    --bs-btn-bg: var(--color-cmyk-amarillo);
+    --bs-btn-border-color: var(--color-cmyk-amarillo);
+    --bs-btn-color: var(--color-cmyk-negro); /* Texto negro para contraste */
+    
+    --bs-btn-hover-bg: #e6bb00;
+    --bs-btn-hover-border-color: #e6bb00;
+    --bs-btn-hover-color: var(--color-cmyk-negro);
+}
+
+/* 3. Estilos Personalizados Adicionales */
+
+/* Banner Principal */
+.banner h1 {
+    font-weight: 300; /* Hacemos el título más ligero, más moderno */
+}
+
+/* Cards de Producto (Ajuste para Req #3) */
+.card {
+    border: none; /* Quitamos el borde por defecto de la card */
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px); /* Efecto sutil al pasar el mouse */
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1) !important;
+}
+
+.card-title {
+    color: var(--color-cmyk-negro);
+    font-weight: 600;
+}
+
+.card-text.fs-5 {
+    /* Color de precio (podemos usar magenta o cian) */
+    color: var(--color-cmyk-cian); 
+    font-weight: 700;
+}
